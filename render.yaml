@@ -1,0 +1,23 @@
+# Configuration Render (« Blueprint ») : Render crée le service et son disque automatiquement.
+services:
+  - type: web
+    name: campus-sante
+    runtime: docker
+    plan: starter            # passez à "standard" si les conversions PowerPoint échouent par manque de mémoire
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/config
+    autoDeploy: true
+    disk:
+      name: campus-data
+      mountPath: /data       # base de données et supports téléversés
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: NODE_ENV
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: "200"
